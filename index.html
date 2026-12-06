@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Cuy Food — Pesan Makanan Cepat &amp; Segar</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <!-- Header / Toolbar -->
+        <header>
+            <div class="container toolbar">
+                <a href="#" class="brand">
+                    <span class="brand-icon" aria-hidden="true">
+                        <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="M3 11h18M5 11a7 7 0 0 0 14 0M8 20h8M12 18v2" />
+                        </svg>
+                    </span>
+                    <span>Cuy Food</span>
+                </a>
+
+                <div class="search-bar">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" />
+                        <line x1="20" y1="20" x2="16.2" y2="16.2" />
+                    </svg>
+                    <input type="search" id="searchInput" placeholder="Cari menu favorit Anda..." aria-label="Cari menu" />
+                </div>
+
+                <nav class="nav-actions" aria-label="Navigasi utama">
+                    <button type="button" class="btn btn-ghost" id="btnReloadCatalog" title="Muat ulang daftar menu">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8" />
+                            <polyline points="21 3 21 8 16 8" />
+                        </svg>
+                        <span class="hide-mobile">Segarkan</span>
+                    </button>
+
+                    <button type="button" class="btn btn-primary" id="btnOpenCart">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <circle cx="9" cy="20" r="1.5" />
+                            <circle cx="18" cy="20" r="1.5" />
+                            <path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 7H6" />
+                        </svg>
+                        <span>Keranjang</span>
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <!-- Hero & Banner Promo -->
+            <section class="hero">
+                <div class="container hero-grid">
+                    <div class="hero-content">
+                        <span class="promo-pill stagger-1">Promo Akhir Pekan · Gratis Ongkir</span>
+                        <h1 class="stagger-2">Antar Cepat Hidangan Hangat ke Rumah Anda</h1>
+                        <p class="stagger-3">
+                            Nikmati masakan rumahan segar yang disiapkan langsung saat dipesan. Dapatkan potongan <strong>40%</strong> untuk pemesanan
+                            pertama hari ini.
+                        </p>
+                        <div class="hero-cta stagger-3">
+                            <a href="#katalog" class="btn btn-primary btn-lg">
+                                <span>Pesan Sekarang</span>
+                                <svg
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2.2"
+                                    aria-hidden="true"
+                                >
+                                    <polyline points="9 18 15 12 9 6" />
+                                </svg>
+                            </a>
+                            <div class="delivery-meta">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <polyline points="12 7 12 12 15 14" />
+                                </svg>
+                                <span>Estimasi tiba 20–30 menit</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Animasi Vektor SVG 2D Tampil Mandiri Tanpa Kotak Pembungkus -->
+                    <div class="hero-illustration stagger-2" aria-hidden="true">
+                        <svg class="food-svg-2d" width="320" height="250" viewBox="0 0 320 250" fill="none">
+                            <!-- Aksen lingkaran lembut di belakang ilustrasi -->
+                            <circle cx="165" cy="132" r="92" fill="#ffedd5" />
+                            <circle class="orbit-dot" cx="252" cy="76" r="7" fill="#f95715" />
+                            <circle class="orbit-dot-delay" cx="72" cy="94" r="5" fill="#fb923c" />
+
+                            <!-- Uap panas bergerak (SVG 2D Animation) -->
+                            <path
+                                class="steam-line s1"
+                                d="M132 68 C126 56, 138 46, 132 34"
+                                stroke="#f95715"
+                                stroke-width="3"
+                                stroke-linecap="round"
+                            />
+                            <path
+                                class="steam-line s2"
+                                d="M162 62 C156 50, 168 40, 162 28"
+                                stroke="#f95715"
+                                stroke-width="3"
+                                stroke-linecap="round"
+                            />
+                            <path
+                                class="steam-line s3"
+                                d="M192 68 C186 56, 198 46, 192 34"
+                                stroke="#f95715"
+                                stroke-width="3"
+                                stroke-linecap="round"
+                            />
+
+                            <!-- Kelompok Mangkuk & Hidangan -->
+                            <g class="bowl-group">
+                                <!-- Sumpit -->
+                                <line x1="186" y1="98" x2="256" y2="68" stroke="#7c2d12" stroke-width="4" stroke-linecap="round" />
+                                <line x1="190" y1="106" x2="262" y2="82" stroke="#9a3412" stroke-width="4" stroke-linecap="round" />
+
+                                <!-- Isian / Topping di atas mangkuk -->
+                                <path d="M98 122 C110 96, 144 92, 162 104 C180 90, 214 96, 224 122 Z" fill="#fed7aa" />
+                                <circle cx="134" cy="112" r="11" fill="#fb923c" />
+                                <circle cx="186" cy="111" r="10" fill="#22c55e" />
+                                <ellipse cx="160" cy="115" rx="14" ry="8" fill="#ef4444" />
+
+                                <!-- Badan Mangkuk -->
+                                <path d="M84 122 H236 C236 168, 204 192, 160 192 C116 192, 84 168, 84 122 Z" fill="#1c1c1e" />
+                                <!-- Garis Aksen Oranye pada Mangkuk -->
+                                <path d="M92 138 H228" stroke="#f95715" stroke-width="4" stroke-linecap="round" />
+                                <!-- Kaki Mangkuk -->
+                                <path d="M128 192 H192 L196 204 H124 L128 192 Z" fill="#3f3f46" />
+                                <!-- Alas Bayangan -->
+                                <ellipse cx="160" cy="212" rx="74" ry="7" fill="#e5e7eb" />
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Katalog Menu -->
+            <section class="section-catalog" id="katalog">
+                <div class="container">
+                    <!-- Kategori -->
+                    <div class="category-bar">
+                        <div class="section-heading">
+                            <h2>Kategori Menu</h2>
+                            <p>Pilih kategori hidangan atau gunakan kolom pencarian di atas</p>
+                        </div>
+
+                        <div class="filter-tabs" role="tablist" aria-label="Filter kategori menu">
+                            <button type="button" class="tab-btn active" data-category="all">
+                                <span class="tab-icon" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                                        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                                        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                                        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                                    </svg>
+                                </span>
+                                <span>Semua (9)</span>
+                            </button>
+
+                            <button type="button" class="tab-btn" data-category="utama">
+                                <span class="tab-icon" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M4 12h16a8 8 0 0 1-16 0Z" />
+                                        <path d="M7 12c1-3 3-4 5-4s4 1 5 4" />
+                                    </svg>
+                                </span>
+                                <span>Menu Utama</span>
+                            </button>
+
+                            <button type="button" class="tab-btn" data-category="camilan">
+                                <span class="tab-icon" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 3L4 20h16L12 3Z" />
+                                        <circle cx="12" cy="14" r="1.5" />
+                                    </svg>
+                                </span>
+                                <span>Camilan</span>
+                            </button>
+
+                            <button type="button" class="tab-btn" data-category="minuman">
+                                <span class="tab-icon" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M6 7h12l-1.5 13h-9L6 7Z" />
+                                        <path d="M12 7V3h4" />
+                                    </svg>
+                                </span>
+                                <span>Minuman</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Grid 9 Menu -->
+                    <div class="menu-grid" id="menuGrid"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <div class="container footer-grid">
+                <div>
+                    <div class="brand footer-brand">
+                        <span class="brand-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M3 11h18M5 11a7 7 0 0 0 14 0M8 20h8M12 18v2" />
+                            </svg>
+                        </span>
+                        <span>Cuy Food</span>
+                    </div>
+                    <p class="footer-desc">
+                        Layanan pemesanan makanan rumahan siap antar dengan bahan segar pilihan dan pengemasan higienis setiap hari.
+                    </p>
+                </div>
+
+                <div>
+                    <h4>Jam Operasional</h4>
+                    <ul class="footer-list">
+                        <li>Senin – Jumat: 08.00 – 21.00 WIB</li>
+                        <li>Sabtu – Minggu: 09.00 – 22.00 WIB</li>
+                        <li>Layanan Pesan Antar: Area Kota &amp; Sekitarnya</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Kontak &amp; Lokasi</h4>
+                    <ul class="footer-list">
+                        <li>Jl. Rongawi No. 24, Jawa Selatan</li>
+                        <li>Telepon / WhatsApp: 0899-6666-0000</li>
+                        <li>Email: cuyfood66@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="container footer-bottom-inner">
+                    <span>&copy; 2026 Cuy Food. Seluruh hak cipta dilindungi.</span>
+                    <span>Gunakan kode <strong>HEMAT10</strong> saat checkout untuk diskon 10%.</span>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Modal Keranjang & Checkout (Prinsip: Staging) -->
+        <div class="modal-backdrop" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-dialog">
+                <div class="modal-header">
+                    <div>
+                        <h3 id="modalTitle">Keranjang Saya</h3>
+                        <span class="modal-subtitle" id="cartItemCountLabel">0 item dipilih</span>
+                    </div>
+                    <button type="button" class="btn-icon-close" id="btnCloseCart" aria-label="Tutup keranjang">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="delivery-card">
+                        <div class="delivery-header">
+                            <div class="delivery-info">
+                                <span class="delivery-pin" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+                                        <circle cx="12" cy="11" r="2" />
+                                    </svg>
+                                </span>
+                                <div class="delivery-text">
+                                    <span class="delivery-label">Antar ke alamat</span>
+                                    <p class="delivery-address" id="deliveryAddressDisplay">Jl. Anggrek No. 12, Ilir Barat I</p>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-edit-address" id="btnEditAddress">Ubah Alamat</button>
+                        </div>
+
+                        <div class="address-editor" id="addressEditor">
+                            <label for="addressInput" class="address-field-label">Alamat Lengkap Pengantaran</label>
+                            <textarea
+                                id="addressInput"
+                                class="address-textarea"
+                                rows="2"
+                                placeholder="Contoh: Jl. Sudirman No. 45, RT 02 / RW 01, Palembang"
+                            ></textarea>
+                            <div class="address-editor-actions">
+                                <button type="button" class="btn btn-ghost btn-sm" id="btnCancelAddress">Batal</button>
+                                <button type="button" class="btn btn-primary btn-sm" id="btnSaveAddress">Simpan Alamat</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <ul class="cart-list" id="cartList"></ul>
+
+                    <div id="voucherSection">
+                        <label for="voucherInput" class="input-label">Kode Promo (coba: <code>GOKIL99</code>)</label>
+                        <div class="voucher-group">
+                            <input type="text" id="voucherInput" class="input-field" placeholder="Masukkan kode promo" />
+                            <button type="button" class="btn btn-primary" id="btnApplyVoucher">Terapkan</button>
+                        </div>
+                        <div class="feedback-text" id="voucherFeedback"></div>
+                    </div>
+
+                    <div id="checkoutSuccess" class="success-box">
+                        <svg width="48" height="48" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+                            <circle cx="22" cy="22" r="19" stroke="#15803d" stroke-width="2.5" />
+                            <path
+                                class="check-path"
+                                d="M13 22.5 L19.5 29 L31 15"
+                                stroke="#15803d"
+                                stroke-width="2.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                        </svg>
+                        <p class="success-title">Pesanan Berhasil Dibuat</p>
+                        <p class="success-desc">Dapur kami sedang menyiapkan hidangan Anda. Estimasi tiba 25 menit.</p>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <div>
+                        <span class="total-label">Total Pembayaran</span>
+                        <strong class="total-amount" id="cartTotal">Rp 0</strong>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-lg" id="btnCheckout">
+                        <span class="spinner" id="checkoutSpinner"></span>
+                        <span id="checkoutLabel">Pesan Sekarang</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <script src="app.js"></script>
+    </body>
+</html>
