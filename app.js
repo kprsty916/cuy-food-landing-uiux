@@ -1,340 +1,500 @@
+// ============================================================================
+// DATA 9 MENU
+// ============================================================================
 const MENU_ITEMS = [
     {
         id: 1,
-        name: "Nasi Ayam Bakar Madu",
+        name: "Ayam Bakar Madu",
         category: "utama",
-        categoryLabel: "Menu Utama",
-        price: 25000,
+        prepTime: "15–20 mnt",
+        price: 28000,
         rating: "4.9",
-        prepTime: "20 mnt",
         badge: "Terlaris",
-        desc: "Ayam bakar olesan madu hutan dengan lalapan segar dan sambal terasi.",
-        img: "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=600&q=80",
+        desc: "Ayam kampung pilihan dibakar dengan olesan madu dan rempah gurih, lengkap dengan sambal terasi.",
+        img: "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=600&q=75",
     },
     {
         id: 2,
-        name: "Mie Goreng Jawa Spesial",
+        name: "Mie Goreng Spesial",
         category: "utama",
-        categoryLabel: "Menu Utama",
+        prepTime: "10–15 mnt",
         price: 22000,
         rating: "4.8",
-        prepTime: "15 mnt",
         badge: "Diskon 15%",
-        desc: "Mie telur dimasak dengan suwiran ayam kampung, sawi hijau, dan telur.",
-        img: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80",
+        desc: "Mie kenyal dimasak api besar bersama telur, sawi hijau, suwiran ayam, dan bawang goreng.",
+        img: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=75",
     },
     {
         id: 3,
         name: "Nasi Goreng Kampung",
         category: "utama",
-        categoryLabel: "Menu Utama",
-        price: 21000,
+        prepTime: "10–15 mnt",
+        price: 24000,
         rating: "4.8",
-        prepTime: "15 mnt",
         badge: "",
-        desc: "Nasi goreng bumbu terasi dengan telur mata sapi, acar, dan kerupuk udang.",
-        img: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80",
+        desc: "Nasi goreng berbumbu kencur, cabai rawit, dan teri medan dengan telur mata sapi hangat.",
+        img: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=75",
     },
     {
         id: 4,
-        name: "Soto Ayam Lamongan",
-        category: "utama",
-        categoryLabel: "Menu Utama",
-        price: 23000,
-        rating: "4.9",
-        prepTime: "18 mnt",
+        name: "Tahu Crispy Lada Garam",
+        category: "camilan",
+        prepTime: "10 mnt",
+        price: 15000,
+        rating: "4.7",
         badge: "Favorit",
-        desc: "Kuah kaldu kuning gurih dengan taburan koya renyah dan suwiran ayam.",
-        img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=600&q=80",
+        desc: "Potongan tahu renyah di luar dan lembut di dalam, ditumis bersama bawang putih dan cabai garam.",
+        img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=75",
     },
     {
         id: 5,
-        name: "Sate Ayam Bumbu Kacang",
-        category: "utama",
-        categoryLabel: "Menu Utama",
-        price: 27000,
-        rating: "4.9",
-        prepTime: "25 mnt",
+        name: "Kentang Goreng Keju",
+        category: "camilan",
+        prepTime: "8–12 mnt",
+        price: 17000,
+        rating: "4.7",
         badge: "",
-        desc: "10 tusuk sate daging ayam panggang dengan siraman saus kacang lembut.",
-        img: "https://images.unsplash.com/photo-1529563021893-cc83c992d75d?auto=format&fit=crop&w=600&q=80",
+        desc: "Kentang potong tebal digoreng keemasan dengan taburan bumbu keju gurih dan saus cocolan.",
+        img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=75",
     },
     {
         id: 6,
-        name: "Tahu Crispy Lada Garam",
+        name: "Dimsum Ayam Kukus",
         category: "camilan",
-        categoryLabel: "Camilan",
-        price: 14000,
-        rating: "4.7",
-        prepTime: "12 mnt",
-        badge: "",
-        desc: "Potongan tahu renyah ditumis dengan bawang putih cincang dan cabai.",
-        img: "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=600&q=80",
+        prepTime: "10–12 mnt",
+        price: 19000,
+        rating: "4.9",
+        badge: "Baru",
+        desc: "Empat potong dimsum ayam lembut dengan topping wortel dan saus cabai racikan rumah.",
+        img: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=600&q=75",
     },
     {
         id: 7,
-        name: "Pisang Goreng Wijen Madu",
-        category: "camilan",
-        categoryLabel: "Camilan",
-        price: 15000,
+        name: "Es Teh Lemon Segar",
+        category: "minuman",
+        prepTime: "5 mnt",
+        price: 10000,
         rating: "4.8",
-        prepTime: "12 mnt",
-        badge: "Baru",
-        desc: "Pisang kepok matang balut tepung renyah bertabur wijen dan madu.",
-        img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80",
+        badge: "",
+        desc: "Seduhan teh pilihan dingin dengan perasan lemon asli yang menyegarkan dahaga.",
+        img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=75",
     },
     {
         id: 8,
-        name: "Es Teh Lemon Segar",
+        name: "Es Kopi Susu Gula Aren",
         category: "minuman",
-        categoryLabel: "Minuman",
-        price: 9000,
-        rating: "4.8",
         prepTime: "5 mnt",
-        badge: "",
-        desc: "Seduhan teh hitam pilihan dengan perasan lemon asli dan es batu kristal.",
-        img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80",
+        price: 16000,
+        rating: "4.9",
+        badge: "Terlaris",
+        desc: "Perpaduan espresso, susu segar dingin, dan manis legit gula aren asli.",
+        img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=75",
     },
     {
         id: 9,
-        name: "Es Kopi Susu Gula Aren",
+        name: "Jus Mangga Harum Manis",
         category: "minuman",
-        categoryLabel: "Minuman",
-        price: 16000,
-        rating: "4.9",
-        prepTime: "7 mnt",
-        badge: "Terlaris",
-        desc: "Perpaduan espresso house blend, susu segar, dan gula aren organik.",
-        img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80",
+        prepTime: "5 mnt",
+        price: 14000,
+        rating: "4.7",
+        badge: "",
+        desc: "Buah mangga matang pilihan yang dihaluskan dingin tanpa pemanis buatan berlebih.",
+        img: "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=600&q=75",
     },
 ];
 
-let currentCategory = "all";
+const CATEGORY_LABELS = {
+    utama: "Menu Utama",
+    camilan: "Camilan",
+    minuman: "Minuman",
+};
+
+// ============================================================================
+// STATE APLIKASI
+// ============================================================================
+let activeCategory = "all";
 let searchQuery = "";
 let cart = [];
 let discountRate = 0;
-let deliveryAddress = "Jl. Anggrek No. 12, Ilir Barat I"; // new update
+let deliveryAddress = "Jl. Anggrek No. 12, Ilir Barat I";
 
+// ============================================================================
+// REFERENSI ELEMEN DOM
+// ============================================================================
 const menuGrid = document.getElementById("menuGrid");
 const searchInput = document.getElementById("searchInput");
+const tabButtons = document.querySelectorAll(".tab-btn");
 const cartBadge = document.getElementById("cartBadge");
-const cartItemCountLabel = document.getElementById("cartItemCountLabel");
+const btnOpenCart = document.getElementById("btnOpenCart");
+const btnCloseCart = document.getElementById("btnCloseCart");
 const cartModal = document.getElementById("cartModal");
 const cartList = document.getElementById("cartList");
 const cartTotal = document.getElementById("cartTotal");
-const voucherSection = document.getElementById("voucherSection");
-const voucherInput = document.getElementById("voucherInput");
-const voucherFeedback = document.getElementById("voucherFeedback");
-const btnCheckout = document.getElementById("btnCheckout");
-const checkoutSpinner = document.getElementById("checkoutSpinner");
-const checkoutLabel = document.getElementById("checkoutLabel");
-const checkoutSuccess = document.getElementById("checkoutSuccess");
-const deliveryAddressDisplay = document.getElementById("deliveryAddressDisplay"); // new update
+const cartItemCountLabel = document.getElementById("cartItemCountLabel");
+const btnReloadCatalog = document.getElementById("btnReloadCatalog");
+
+const deliveryAddressDisplay = document.getElementById("deliveryAddressDisplay");
 const btnEditAddress = document.getElementById("btnEditAddress");
 const addressEditor = document.getElementById("addressEditor");
 const addressInput = document.getElementById("addressInput");
 const btnSaveAddress = document.getElementById("btnSaveAddress");
 const btnCancelAddress = document.getElementById("btnCancelAddress");
 
-function formatRupiah(num) {
-    return "Rp " + num.toLocaleString("id-ID");
+const voucherSection = document.getElementById("voucherSection");
+const voucherInput = document.getElementById("voucherInput");
+const btnApplyVoucher = document.getElementById("btnApplyVoucher");
+const voucherFeedback = document.getElementById("voucherFeedback");
+const btnCheckout = document.getElementById("btnCheckout");
+const checkoutSpinner = document.getElementById("checkoutSpinner");
+const checkoutLabel = document.getElementById("checkoutLabel");
+const checkoutSuccess = document.getElementById("checkoutSuccess");
+
+// Kontrol Video Iklan 2D
+const adScreen = document.getElementById("adScreen");
+const btnToggleAdPlay = document.getElementById("btnToggleAdPlay");
+const adPlayLabel = document.getElementById("adPlayLabel");
+const btnRestartAd = document.getElementById("btnRestartAd");
+const adCaptionText = document.getElementById("adCaptionText");
+
+let adPaused = false;
+let captionInterval = null;
+const AD_CAPTIONS = [
+    "1. Dimasak Hangat & Segar Saat Pesanan Masuk",
+    "2. Dikemas Higienis Siap Diantar ke Lokasi Anda",
+    "3. Tiba Cepat · Gunakan Kode HEMAT10 Saat Checkout",
+];
+
+function startAdCaptionCycle() {
+    clearInterval(captionInterval);
+    let step = 0;
+    if (adCaptionText) adCaptionText.textContent = AD_CAPTIONS[0];
+    captionInterval = setInterval(() => {
+        if (adPaused) return;
+        step = (step + 1) % AD_CAPTIONS.length;
+        if (adCaptionText) adCaptionText.textContent = AD_CAPTIONS[step];
+    }, 1350);
 }
 
+if (btnToggleAdPlay && adScreen && adPlayLabel) {
+    btnToggleAdPlay.addEventListener("click", () => {
+        adPaused = !adPaused;
+        adScreen.classList.toggle("paused", adPaused);
+        adPlayLabel.textContent = adPaused ? "Putar Iklan" : "Jeda Iklan";
+    });
+}
+
+if (btnRestartAd && adScreen && adPlayLabel) {
+    btnRestartAd.addEventListener("click", () => {
+        adPaused = false;
+        adScreen.classList.remove("paused");
+        adPlayLabel.textContent = "Jeda Iklan";
+
+        const animatedEls = adScreen.querySelectorAll(".ad-node, .ad-runner, .ad-progress-fill");
+        animatedEls.forEach((el) => {
+            el.style.animation = "none";
+            void el.offsetWidth;
+            el.style.animation = "";
+        });
+        startAdCaptionCycle();
+    });
+}
+
+startAdCaptionCycle();
+
+// ============================================================================
+// UTILITAS FORMAT RUPIAH
+// ============================================================================
+function formatRupiah(amount) {
+    return "Rp " + Math.round(amount).toLocaleString("id-ID");
+}
+
+function escapeHtml(str) {
+    return str.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+}
+
+// ============================================================================
+// SKELETON SCREEN
+// ============================================================================
 function renderSkeletons(count = 6) {
-    menuGrid.innerHTML = Array.from(
-        { length: count },
-        () => `
-    <article class="card" aria-hidden="true">
-      <div class="skeleton-box skeleton-img"></div>
-      <div class="card-body">
-        <div class="skeleton-box skeleton-line short"></div>
-        <div class="skeleton-box skeleton-line medium"></div>
-        <div class="skeleton-box skeleton-line"></div>
+    menuGrid.innerHTML = Array.from({ length: count })
+        .map(
+            () => `
+      <div class="card" aria-hidden="true">
+        <div class="skeleton-box skeleton-img"></div>
+        <div class="card-body">
+          <div class="skeleton-box skeleton-line short"></div>
+          <div class="skeleton-box skeleton-line medium"></div>
+          <div class="skeleton-box skeleton-line"></div>
+        </div>
       </div>
-    </article>
-  `,
-    ).join("");
+    `,
+        )
+        .join("");
+}
+
+// ============================================================================
+// RENDER KATALOG MENU
+// ============================================================================
+function getFilteredMenu() {
+    return MENU_ITEMS.filter((item) => {
+        const matchCategory = activeCategory === "all" || item.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchSearch =
+            !q ||
+            item.name.toLowerCase().includes(q) ||
+            item.desc.toLowerCase().includes(q) ||
+            CATEGORY_LABELS[item.category].toLowerCase().includes(q);
+        return matchCategory && matchSearch;
+    });
 }
 
 function renderMenu() {
-    const filtered = MENU_ITEMS.filter((item) => {
-        const matchCategory = currentCategory === "all" || item.category === currentCategory;
-        const matchSearch =
-            item.name.toLowerCase().includes(searchQuery.toLowerCase()) || item.desc.toLowerCase().includes(searchQuery.toLowerCase());
-        return matchCategory && matchSearch;
-    });
+    const items = getFilteredMenu();
 
-    if (filtered.length === 0) {
+    if (items.length === 0) {
         menuGrid.innerHTML = `
       <div class="empty-state">
-        Menu tidak ditemukan untuk kata kunci tersebut. Coba ubah pencarian atau kategori.
+        <p>Tidak ada menu yang cocok dengan filter atau pencarian Anda.</p>
       </div>
     `;
         return;
     }
 
-    menuGrid.innerHTML = filtered
+    menuGrid.innerHTML = items
         .map(
             (item) => `
-    <article class="card">
-      <div class="card-media">
-        <img src="${item.img}" alt="${item.name}" loading="lazy" width="600" height="400" />
-        ${item.badge ? `<span class="promo-badge">${item.badge}</span>` : ""}
-        <span class="rating-pill" aria-label="Rating ${item.rating}">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-          </svg>
-          <span>${item.rating}</span>
-        </span>
-      </div>
-      <div class="card-body">
-        <div class="card-meta-row">
-          <span>${item.categoryLabel}</span>
-          <span>${item.prepTime}</span>
-        </div>
-        <h3>${item.name}</h3>
-        <p class="card-desc">${item.desc}</p>
-        <div class="card-footer">
-          <span class="price">${formatRupiah(item.price)}</span>
-          <button type="button" class="btn-add-circle" onclick="addToCart(${item.id})" aria-label="Tambah ${item.name} ke keranjang">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-              <line x1="12" y1="5" x2="12" y2="19" />
-              <line x1="5" y1="12" x2="19" y2="12" />
+      <article class="card" data-id="${item.id}">
+        <div class="card-media">
+          <img src="${item.img}" alt="${escapeHtml(item.name)}" loading="lazy" />
+          ${item.badge ? `<span class="promo-badge">${escapeHtml(item.badge)}</span>` : ""}
+          <span class="rating-pill">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
             </svg>
-          </button>
+            <span>${item.rating}</span>
+          </span>
         </div>
-      </div>
-    </article>
-  `,
+        <div class="card-body">
+          <div class="card-meta-row">
+            <span>${CATEGORY_LABELS[item.category]}</span>
+            <span>${item.prepTime}</span>
+          </div>
+          <h3>${escapeHtml(item.name)}</h3>
+          <p class="card-desc">${escapeHtml(item.desc)}</p>
+          <div class="card-footer">
+            <span class="price">${formatRupiah(item.price)}</span>
+            <button type="button" class="btn-add-circle" data-add-id="${item.id}" aria-label="Tambah ${escapeHtml(item.name)} ke keranjang">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>
+    `,
         )
         .join("");
 }
 
-function loadCatalogWithSkeleton() {
-    renderSkeletons(6);
+// ============================================================================
+// ANIMASI ITEM MELUNCUR KE KERANJANG (FLY-TO-CART)
+// ============================================================================
+function animateFlyToCart(buttonEl) {
+    const card = buttonEl.closest(".card");
+    const cardImg = card ? card.querySelector(".card-media img") : null;
+    if (!btnOpenCart || !cardImg) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const startRect = cardImg.getBoundingClientRect();
+    const endRect = btnOpenCart.getBoundingClientRect();
+
+    const flyingImg = document.createElement("img");
+    flyingImg.src = cardImg.src;
+    flyingImg.alt = "";
+    flyingImg.className = "fly-to-cart-item";
+
+    const startX = startRect.left + startRect.width / 2 - 24;
+    const startY = startRect.top + startRect.height / 2 - 24;
+    flyingImg.style.left = `${startX}px`;
+    flyingImg.style.top = `${startY}px`;
+    flyingImg.style.opacity = "1";
+
+    document.body.appendChild(flyingImg);
+
+    const deltaX = endRect.left + endRect.width / 2 - 24 - startX;
+    const deltaY = endRect.top + endRect.height / 2 - 24 - startY;
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            flyingImg.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(0.25) rotate(18deg)`;
+            flyingImg.style.opacity = "0.15";
+        });
+    });
+
     setTimeout(() => {
-        renderMenu();
-    }, 500);
+        flyingImg.remove();
+    }, 660);
 }
 
-window.addToCart = function (id) {
-    const found = MENU_ITEMS.find((item) => item.id === id);
-    if (!found) return;
+// ============================================================================
+// LOGIKA KERANJANG & ALAMAT
+// ============================================================================
+function triggerBadgePop() {
+    cartBadge.classList.remove("animate-pop");
+    void cartBadge.offsetWidth;
+    cartBadge.classList.add("animate-pop");
+}
 
-    const existing = cart.find((entry) => entry.id === id);
+function updateCartBadge() {
+    const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+    cartBadge.textContent = String(totalQty);
+    if (cartItemCountLabel) {
+        cartItemCountLabel.textContent = `${totalQty} item dipilih`;
+    }
+}
+
+function addToCart(id) {
+    const menuItem = MENU_ITEMS.find((m) => m.id === id);
+    if (!menuItem) return;
+
+    const existing = cart.find((c) => c.id === id);
     if (existing) {
         existing.qty += 1;
     } else {
-        cart.push({ ...found, qty: 1 });
+        cart.push({ ...menuItem, qty: 1 });
     }
 
-    updateCartBadge(true);
-};
-
-window.changeItemQty = function (id, delta) {
-    const index = cart.findIndex((item) => item.id === id);
-    if (index === -1) return;
-
-    cart[index].qty += delta;
-    if (cart[index].qty <= 0) {
-        cart.splice(index, 1);
+    updateCartBadge();
+    triggerBadgePop();
+    if (cartModal.classList.contains("open")) {
+        renderCartModal();
     }
+}
 
-    updateCartBadge(false);
+function changeQty(id, delta) {
+    const target = cart.find((c) => c.id === id);
+    if (!target) return;
+
+    target.qty += delta;
+    if (target.qty <= 0) {
+        cart = cart.filter((c) => c.id !== id);
+    }
+    updateCartBadge();
     renderCartModal();
-};
+}
 
-window.removeFromCart = function (id) {
-    cart = cart.filter((item) => item.id !== id);
-    updateCartBadge(false);
+function removeItem(id) {
+    cart = cart.filter((c) => c.id !== id);
+    updateCartBadge();
     renderCartModal();
-};
+}
 
-function updateCartBadge(animate = false) {
-    const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-    cartBadge.textContent = totalQty;
-    cartItemCountLabel.textContent = `${totalQty} item dipilih`;
+function calculateTotal() {
+    const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    return subtotal * (1 - discountRate);
+}
 
-    if (animate) {
-        cartBadge.classList.remove("animate-pop");
-        void cartBadge.offsetWidth;
-        cartBadge.classList.add("animate-pop");
+function renderAddressDisplay() {
+    if (deliveryAddressDisplay) {
+        deliveryAddressDisplay.textContent = deliveryAddress;
     }
+}
+
+function openAddressEditor() {
+    if (!addressEditor || !addressInput) return;
+    addressInput.value = deliveryAddress;
+    addressInput.classList.remove("input-error");
+    addressEditor.classList.add("open");
+    addressInput.focus();
+}
+
+function closeAddressEditor() {
+    if (!addressEditor || !addressInput) return;
+    addressEditor.classList.remove("open");
+    addressInput.classList.remove("input-error");
+}
+
+function saveAddress() {
+    if (!addressInput) return;
+    const trimmed = addressInput.value.trim();
+    if (!trimmed) {
+        addressInput.classList.remove("input-error");
+        void addressInput.offsetWidth;
+        addressInput.classList.add("input-error");
+        addressInput.focus();
+        return;
+    }
+    deliveryAddress = trimmed;
+    renderAddressDisplay();
+    closeAddressEditor();
 }
 
 function renderCartModal() {
-    checkoutSuccess.classList.remove("active");
-    cartList.style.display = "block";
-    voucherSection.style.display = "block";
+    renderAddressDisplay();
 
     if (cart.length === 0) {
-        cartList.innerHTML = `<li class="empty-cart">Keranjang masih kosong. Silakan pilih menu terlebih dahulu.</li>`;
-        cartTotal.textContent = formatRupiah(0);
-        return;
+        cartList.innerHTML = `<li class="empty-cart">Keranjang masih kosong. Yuk pilih menu favorit Anda!</li>`;
+    } else {
+        cartList.innerHTML = cart
+            .map(
+                (item) => `
+        <li class="cart-item">
+          <div class="cart-item-info">
+            <div class="cart-item-title">${escapeHtml(item.name)}</div>
+            <div class="cart-item-price">${formatRupiah(item.price * item.qty)}</div>
+          </div>
+          <div class="cart-item-controls">
+            <button type="button" class="qty-btn" data-qty-id="${item.id}" data-delta="-1" aria-label="Kurangi jumlah">−</button>
+            <span class="qty-value">${item.qty}</span>
+            <button type="button" class="qty-btn" data-qty-id="${item.id}" data-delta="1" aria-label="Tambah jumlah">+</button>
+            <button type="button" class="btn-remove-item" data-remove-id="${item.id}" aria-label="Hapus ${escapeHtml(item.name)}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                <path d="M10 11v6M14 11v6" />
+              </svg>
+            </button>
+          </div>
+        </li>
+      `,
+            )
+            .join("");
     }
 
-    cartList.innerHTML = cart
-        .map(
-            (item) => `
-    <li class="cart-item">
-      <div class="cart-item-info">
-        <div class="cart-item-title">${item.name}</div>
-        <div class="cart-item-price">${formatRupiah(item.price)} &times; ${item.qty} = <strong>${formatRupiah(item.price * item.qty)}</strong></div>
-      </div>
-
-      <div class="cart-item-controls">
-        <button type="button" class="qty-btn" onclick="changeItemQty(${item.id}, -1)" aria-label="Kurangi jumlah ${item.name}">-</button>
-        <span class="qty-value">${item.qty}</span>
-        <button type="button" class="qty-btn" onclick="changeItemQty(${item.id}, 1)" aria-label="Tambah jumlah ${item.name}">+</button>
-
-        <button type="button" class="btn-remove-item" onclick="removeFromCart(${item.id})" title="Hapus item" aria-label="Hapus ${item.name} dari keranjang">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <polyline points="3 6 5 6 21 6" />
-            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
-            <path d="M10 11v6M14 11v6" />
-            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
-          </svg>
-        </button>
-      </div>
-    </li>
-  `,
-        )
-        .join("");
-
-    const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-    const finalTotal = Math.round(subtotal * (1 - discountRate));
-    cartTotal.textContent = formatRupiah(finalTotal);
+    cartTotal.textContent = formatRupiah(calculateTotal());
 }
 
-// Event Ubah Alamat Pengantaran
-btnEditAddress.addEventListener("click", () => {
-    addressInput.value = deliveryAddress;
-    addressEditor.classList.add("open");
-    addressInput.focus();
+function openCartModal() {
+    checkoutSuccess.classList.remove("active");
+    cartList.style.display = "block";
+    if (voucherSection) voucherSection.style.display = "block";
+    closeAddressEditor();
+    renderCartModal();
+    cartModal.classList.add("open");
+}
+
+function closeCartModal() {
+    cartModal.classList.remove("open");
+    closeAddressEditor();
+}
+
+// ============================================================================
+// EVENT LISTENERS
+// ============================================================================
+menuGrid.addEventListener("click", (e) => {
+    const addBtn = e.target.closest("[data-add-id]");
+    if (!addBtn) return;
+    const id = Number(addBtn.getAttribute("data-add-id"));
+    animateFlyToCart(addBtn);
+    addToCart(id);
 });
 
-btnCancelAddress.addEventListener("click", () => {
-    addressEditor.classList.remove("open");
-});
-
-btnSaveAddress.addEventListener("click", () => {
-    const updated = addressInput.value.trim();
-    if (!updated) {
-        addressInput.classList.add("input-error");
-        setTimeout(() => addressInput.classList.remove("input-error"), 350);
-        return;
-    }
-    deliveryAddress = updated;
-    deliveryAddressDisplay.textContent = deliveryAddress;
-    addressEditor.classList.remove("open");
-});
-
-// Event Filter Kategori
-document.querySelectorAll(".tab-btn").forEach((btn) => {
+tabButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        tabButtons.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        currentCategory = btn.dataset.category;
+        activeCategory = btn.getAttribute("data-category");
 
         menuGrid.classList.add("fading");
         setTimeout(() => {
@@ -344,59 +504,71 @@ document.querySelectorAll(".tab-btn").forEach((btn) => {
     });
 });
 
-// Event Pencarian
 searchInput.addEventListener("input", (e) => {
-    searchQuery = e.target.value.trim();
+    searchQuery = e.target.value;
     renderMenu();
 });
 
-// Event Muat Ulang Skeleton
-document.getElementById("btnReloadCatalog").addEventListener("click", () => {
-    loadCatalogWithSkeleton();
+btnReloadCatalog.addEventListener("click", () => {
+    renderSkeletons(6);
+    setTimeout(() => {
+        renderMenu();
+    }, 500);
 });
 
-// Event Modal Keranjang
-document.getElementById("btnOpenCart").addEventListener("click", () => {
-    renderCartModal();
-    cartModal.classList.add("open");
-});
-
-document.getElementById("btnCloseCart").addEventListener("click", () => {
-    cartModal.classList.remove("open");
-});
+btnOpenCart.addEventListener("click", openCartModal);
+btnCloseCart.addEventListener("click", closeCartModal);
 
 cartModal.addEventListener("click", (e) => {
     if (e.target === cartModal) {
-        cartModal.classList.remove("open");
+        closeCartModal();
     }
 });
 
-// Event Voucher
-document.getElementById("btnApplyVoucher").addEventListener("click", () => {
+if (btnEditAddress) btnEditAddress.addEventListener("click", openAddressEditor);
+if (btnCancelAddress) btnCancelAddress.addEventListener("click", closeAddressEditor);
+if (btnSaveAddress) btnSaveAddress.addEventListener("click", saveAddress);
+
+cartList.addEventListener("click", (e) => {
+    const qtyBtn = e.target.closest("[data-qty-id]");
+    if (qtyBtn) {
+        const id = Number(qtyBtn.getAttribute("data-qty-id"));
+        const delta = Number(qtyBtn.getAttribute("data-delta"));
+        changeQty(id, delta);
+        return;
+    }
+
+    const removeBtn = e.target.closest("[data-remove-id]");
+    if (removeBtn) {
+        const id = Number(removeBtn.getAttribute("data-remove-id"));
+        removeItem(id);
+    }
+});
+
+btnApplyVoucher.addEventListener("click", () => {
     const code = voucherInput.value.trim().toUpperCase();
     voucherInput.classList.remove("input-error");
     voucherFeedback.className = "feedback-text";
 
-    if (code === "GOKIL99") {
+    if (code === "HEMAT10") {
         discountRate = 0.1;
-        voucherFeedback.textContent = "Kode promo GOKIL99 berhasil diterapkan (diskon 10%).";
+        voucherFeedback.textContent = "Kode HEMAT10 berhasil diterapkan (diskon 10%).";
         voucherFeedback.classList.add("success");
-        renderCartModal();
+        cartTotal.textContent = formatRupiah(calculateTotal());
     } else {
         discountRate = 0;
+        voucherFeedback.textContent = "Kode promo tidak valid. Coba gunakan HEMAT10.";
+        voucherFeedback.classList.add("error");
         void voucherInput.offsetWidth;
         voucherInput.classList.add("input-error");
-        voucherFeedback.textContent = "Kode promo tidak valid. Coba gunakan GOKIL99.";
-        voucherFeedback.classList.add("error");
-        renderCartModal();
+        cartTotal.textContent = formatRupiah(calculateTotal());
     }
 });
 
-// Event Checkout
 btnCheckout.addEventListener("click", () => {
     if (cart.length === 0) {
-        voucherFeedback.textContent = "Tambahkan minimal satu menu sebelum memesan.";
         voucherFeedback.className = "feedback-text error";
+        voucherFeedback.textContent = "Tambahkan minimal 1 menu sebelum melakukan pemesanan.";
         return;
     }
 
@@ -405,29 +577,27 @@ btnCheckout.addEventListener("click", () => {
     checkoutLabel.textContent = "Memproses...";
 
     setTimeout(() => {
+        btnCheckout.disabled = false;
         checkoutSpinner.classList.remove("active");
         checkoutLabel.textContent = "Pesan Sekarang";
-        btnCheckout.disabled = false;
-
-        cartList.style.display = "none";
-        voucherSection.style.display = "none";
-        checkoutSuccess.innerHTML = `
-      <svg width="48" height="48" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-        <circle cx="22" cy="22" r="19" stroke="#15803d" stroke-width="2.5" />
-        <path class="check-path" d="M13 22.5 L19.5 29 L31 15" stroke="#15803d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-      <p class="success-title">Pesanan Berhasil Dibuat</p>
-      <p class="success-desc">Diantar ke: <strong>${deliveryAddress}</strong>. Estimasi tiba 25 menit.</p>
-    `;
-        checkoutSuccess.classList.add("active");
 
         cart = [];
         discountRate = 0;
         voucherInput.value = "";
         voucherFeedback.textContent = "";
+        updateCartBadge();
+
+        cartList.style.display = "none";
+        if (voucherSection) voucherSection.style.display = "none";
         cartTotal.textContent = formatRupiah(0);
-        updateCartBadge(false);
+        checkoutSuccess.classList.add("active");
     }, 900);
 });
 
-loadCatalogWithSkeleton();
+// ============================================================================
+// INISIALISASI AWAL
+// ============================================================================
+renderSkeletons(6);
+setTimeout(() => {
+    renderMenu();
+}, 450);
