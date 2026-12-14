@@ -97,12 +97,10 @@
                     <!-- Animasi Vektor SVG 2D Tampil Mandiri Tanpa Kotak Pembungkus -->
                     <div class="hero-illustration stagger-2" aria-hidden="true">
                         <svg class="food-svg-2d" width="320" height="250" viewBox="0 0 320 250" fill="none">
-                            <!-- Aksen lingkaran lembut di belakang ilustrasi -->
                             <circle cx="165" cy="132" r="92" fill="#ffedd5" />
                             <circle class="orbit-dot" cx="252" cy="76" r="7" fill="#f95715" />
                             <circle class="orbit-dot-delay" cx="72" cy="94" r="5" fill="#fb923c" />
 
-                            <!-- Uap panas bergerak (SVG 2D Animation) -->
                             <path
                                 class="steam-line s1"
                                 d="M132 68 C126 56, 138 46, 132 34"
@@ -125,28 +123,110 @@
                                 stroke-linecap="round"
                             />
 
-                            <!-- Kelompok Mangkuk & Hidangan -->
                             <g class="bowl-group">
-                                <!-- Sumpit -->
                                 <line x1="186" y1="98" x2="256" y2="68" stroke="#7c2d12" stroke-width="4" stroke-linecap="round" />
                                 <line x1="190" y1="106" x2="262" y2="82" stroke="#9a3412" stroke-width="4" stroke-linecap="round" />
 
-                                <!-- Isian / Topping di atas mangkuk -->
                                 <path d="M98 122 C110 96, 144 92, 162 104 C180 90, 214 96, 224 122 Z" fill="#fed7aa" />
                                 <circle cx="134" cy="112" r="11" fill="#fb923c" />
                                 <circle cx="186" cy="111" r="10" fill="#22c55e" />
                                 <ellipse cx="160" cy="115" rx="14" ry="8" fill="#ef4444" />
 
-                                <!-- Badan Mangkuk -->
                                 <path d="M84 122 H236 C236 168, 204 192, 160 192 C116 192, 84 168, 84 122 Z" fill="#1c1c1e" />
-                                <!-- Garis Aksen Oranye pada Mangkuk -->
                                 <path d="M92 138 H228" stroke="#f95715" stroke-width="4" stroke-linecap="round" />
-                                <!-- Kaki Mangkuk -->
                                 <path d="M128 192 H192 L196 204 H124 L128 192 Z" fill="#3f3f46" />
-                                <!-- Alas Bayangan -->
                                 <ellipse cx="160" cy="212" rx="74" ry="7" fill="#e5e7eb" />
                             </g>
                         </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Video Iklan Animasi 2D di Dashboard Depan (Tanpa Foto) -->
+            <section class="promo-video-section" aria-label="Video Iklan Animasi Cuy Food">
+                <div class="container">
+                    <div class="video-banner-card">
+                        <div class="video-info">
+                            <span class="video-tag">Video Iklan 2D · Cuy Food Express</span>
+                            <h2>Dari Dapur Hangat Langsung Meluncur ke Meja Anda</h2>
+                            <p>
+                                Saksikan alur layanan pesan antar kami: pesanan masuk, hidangan disiapkan segar, lalu kurir mengantar cepat dengan kode
+                                promo <strong>HEMAT10</strong>.
+                            </p>
+                            <div class="video-actions">
+                                <button type="button" class="btn btn-primary" id="btnToggleAdPlay">
+                                    <span id="adPlayLabel">Jeda Iklan</span>
+                                </button>
+                                <button type="button" class="btn btn-ghost" id="btnRestartAd">
+                                    <span>Ulangi Animasi</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="ad-screen" id="adScreen" aria-label="Pemutar video iklan animasi 2D">
+                            <div class="ad-topbar">
+                                <span class="ad-live-dot"></span>
+                                <span>IKLAN PROMO · 00:08</span>
+                                <span class="ad-badge-promo">DISKON 40% &amp; HEMAT10</span>
+                            </div>
+
+                            <div class="ad-stage" id="adStage">
+                                <!-- Scene Animasi Vektor 2D (Dapur -> Paket -> Kurir -> Tiba) -->
+                                <svg class="ad-svg" viewBox="0 0 480 210" fill="none" aria-hidden="true">
+                                    <!-- Garis lintasan jalan/pengantaran -->
+                                    <path
+                                        class="ad-route-path"
+                                        d="M54 152 Q 165 62, 248 142 T 426 112"
+                                        stroke="#f95715"
+                                        stroke-width="3"
+                                        stroke-dasharray="7 7"
+                                        stroke-linecap="round"
+                                    />
+
+                                    <!-- Titik 1: Dapur / Hidangan -->
+                                    <g class="ad-node n1">
+                                        <circle cx="54" cy="152" r="24" fill="#fff1eb" stroke="#f95715" stroke-width="2.5" />
+                                        <path d="M42 154 H66 C66 163, 61 167, 54 167 C47 167, 42 163, 42 154 Z" fill="#18181b" />
+                                        <path d="M48 145 C46 141, 51 138, 49 134" stroke="#f95715" stroke-width="2" stroke-linecap="round" />
+                                        <path d="M59 145 C57 141, 62 138, 60 134" stroke="#f95715" stroke-width="2" stroke-linecap="round" />
+                                    </g>
+
+                                    <!-- Titik 2: Kemasan Higienis -->
+                                    <g class="ad-node n2">
+                                        <circle cx="242" cy="136" r="24" fill="#fff1eb" stroke="#f95715" stroke-width="2.5" />
+                                        <rect x="230" y="125" width="24" height="22" rx="4" fill="#f95715" />
+                                        <line x1="242" y1="125" x2="242" y2="147" stroke="#ffffff" stroke-width="2" />
+                                        <line x1="230" y1="136" x2="254" y2="136" stroke="#ffffff" stroke-width="2" />
+                                    </g>
+
+                                    <!-- Titik 3: Tiba Tepat Waktu -->
+                                    <g class="ad-node n3">
+                                        <circle cx="426" cy="112" r="26" fill="#18181b" stroke="#f95715" stroke-width="2.5" />
+                                        <path
+                                            d="M416 112.5 L423 119.5 L437 104.5"
+                                            stroke="#ffffff"
+                                            stroke-width="3"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        />
+                                    </g>
+
+                                    <!-- Paket/Ikon yang bergerak mengikuti alur -->
+                                    <g class="ad-runner">
+                                        <circle cx="0" cy="0" r="14" fill="#f95715" />
+                                        <circle cx="0" cy="0" r="5" fill="#ffffff" />
+                                    </g>
+                                </svg>
+
+                                <div class="ad-caption-bar">
+                                    <strong id="adCaptionText">1. Dimasak Hangat &amp; Segar Saat Pesanan Masuk</strong>
+                                </div>
+                            </div>
+
+                            <div class="ad-progress-track">
+                                <div class="ad-progress-fill" id="adProgressFill"></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -241,9 +321,9 @@
                 <div>
                     <h4>Kontak &amp; Lokasi</h4>
                     <ul class="footer-list">
-                        <li>Jl. Rongawi No. 24, Jawa Selatan</li>
-                        <li>Telepon / WhatsApp: 0899-6666-0000</li>
-                        <li>Email: cuyfood66@gmail.com</li>
+                        <li>Jl. Melati Raya No. 24, Palembang</li>
+                        <li>Telepon / WhatsApp: 0812-3456-7890</li>
+                        <li>Email: halo@cuyfood.id</li>
                     </ul>
                 </div>
             </div>
@@ -308,7 +388,7 @@
                     <ul class="cart-list" id="cartList"></ul>
 
                     <div id="voucherSection">
-                        <label for="voucherInput" class="input-label">Kode Promo (coba: <code>GOKIL99</code>)</label>
+                        <label for="voucherInput" class="input-label">Kode Promo (coba: <code>HEMAT10</code>)</label>
                         <div class="voucher-group">
                             <input type="text" id="voucherInput" class="input-field" placeholder="Masukkan kode promo" />
                             <button type="button" class="btn btn-primary" id="btnApplyVoucher">Terapkan</button>
