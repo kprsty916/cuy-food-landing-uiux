@@ -149,57 +149,46 @@ const checkoutSpinner = document.getElementById("checkoutSpinner");
 const checkoutLabel = document.getElementById("checkoutLabel");
 const checkoutSuccess = document.getElementById("checkoutSuccess");
 
-// Kontrol Video Iklan 2D
-const adScreen = document.getElementById("adScreen");
-const btnToggleAdPlay = document.getElementById("btnToggleAdPlay");
-const adPlayLabel = document.getElementById("adPlayLabel");
-const btnRestartAd = document.getElementById("btnRestartAd");
-const adCaptionText = document.getElementById("adCaptionText");
+// Fitur Share Video Promo
+const btnShareVideo = document.getElementById("btnShareVideo");
+const shareFeedback = document.getElementById("shareFeedback");
+let shareFeedbackTimer = null;
 
-let adPaused = false;
-let captionInterval = null;
-const AD_CAPTIONS = [
-    "1. Dimasak Hangat & Segar Saat Pesanan Masuk",
-    "2. Dikemas Higienis Siap Diantar ke Lokasi Anda",
-    "3. Tiba Cepat · Gunakan Kode HEMAT10 Saat Checkout",
-];
-
-function startAdCaptionCycle() {
-    clearInterval(captionInterval);
-    let step = 0;
-    if (adCaptionText) adCaptionText.textContent = AD_CAPTIONS[0];
-    captionInterval = setInterval(() => {
-        if (adPaused) return;
-        step = (step + 1) % AD_CAPTIONS.length;
-        if (adCaptionText) adCaptionText.textContent = AD_CAPTIONS[step];
-    }, 1350);
+function setShareFeedback(message) {
+    if (!shareFeedback) return;
+    shareFeedback.textContent = message;
+    clearTimeout(shareFeedbackTimer);
+    shareFeedbackTimer = setTimeout(() => {
+        shareFeedback.textContent = "";
+    }, 3500);
 }
 
-if (btnToggleAdPlay && adScreen && adPlayLabel) {
-    btnToggleAdPlay.addEventListener("click", () => {
-        adPaused = !adPaused;
-        adScreen.classList.toggle("paused", adPaused);
-        adPlayLabel.textContent = adPaused ? "Putar Iklan" : "Jeda Iklan";
+if (btnShareVideo) {
+    btnShareVideo.addEventListener("click", async () => {
+        const shareUrl = window.location.href;
+        const shareData = {
+            title: "Cuy Food — Video Promo",
+            text: "Cek video promo Cuy Food! Gunakan kode HEMAT10 saat checkout.",
+            url: shareUrl,
+        };
+
+        try {
+            if (navigator.share) {
+                await navigator.share(shareData);
+                setShareFeedback("Tautan berhasil dibagikan.");
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(shareUrl);
+                setShareFeedback("Tautan disalin ke clipboard.");
+            } else {
+                setShareFeedback(shareUrl);
+            }
+        } catch (err) {
+            if (err && err.name !== "AbortError") {
+                setShareFeedback("Gagal membagikan tautan.");
+            }
+        }
     });
 }
-
-if (btnRestartAd && adScreen && adPlayLabel) {
-    btnRestartAd.addEventListener("click", () => {
-        adPaused = false;
-        adScreen.classList.remove("paused");
-        adPlayLabel.textContent = "Jeda Iklan";
-
-        const animatedEls = adScreen.querySelectorAll(".ad-node, .ad-runner, .ad-progress-fill");
-        animatedEls.forEach((el) => {
-            el.style.animation = "none";
-            void el.offsetWidth;
-            el.style.animation = "";
-        });
-        startAdCaptionCycle();
-    });
-}
-
-startAdCaptionCycle();
 
 // ============================================================================
 // UTILITAS FORMAT RUPIAH
